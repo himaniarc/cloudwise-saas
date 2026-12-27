@@ -11,6 +11,9 @@ import { useCloudWise } from "../../context/CloudWiseContext";
 import { api } from "../../api/client";
 import { Badge, Button, Card, ErrorBanner, SuccessBanner } from "../common/UI";
 
+const inputClass =
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20";
+
 export default function WorkloadForm({ showSaveScenario = true }) {
   const {
     config,
@@ -93,13 +96,13 @@ export default function WorkloadForm({ showSaveScenario = true }) {
 
   return (
     <Card>
-      <div className="mb-4 flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-5 flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-base font-semibold text-slate-900">
             Workload Parameters
           </h2>
           <p className="text-xs text-slate-500">
-            Start from a template or edit values below, then analyze via backend API.
+            Start from a preset template or edit values below, then analyze via backend API.
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -121,7 +124,7 @@ export default function WorkloadForm({ showSaveScenario = true }) {
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Application Type
             </label>
             <select
@@ -129,7 +132,7 @@ export default function WorkloadForm({ showSaveScenario = true }) {
               onChange={(e) =>
                 updateWorkload({ applicationType: e.target.value })
               }
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+              className={inputClass}
             >
               {APPLICATION_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -140,7 +143,7 @@ export default function WorkloadForm({ showSaveScenario = true }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Number of Users
             </label>
             <input
@@ -153,12 +156,12 @@ export default function WorkloadForm({ showSaveScenario = true }) {
                   users: Math.max(0, Math.floor(Number(e.target.value) || 0)),
                 })
               }
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Technical Expertise
             </label>
             <select
@@ -166,7 +169,7 @@ export default function WorkloadForm({ showSaveScenario = true }) {
               onChange={(e) =>
                 updateWorkload({ technicalExpertise: e.target.value })
               }
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+              className={inputClass}
             >
               {EXPERTISE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -177,7 +180,7 @@ export default function WorkloadForm({ showSaveScenario = true }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Infrastructure Requirements
             </label>
             <select
@@ -185,7 +188,7 @@ export default function WorkloadForm({ showSaveScenario = true }) {
               onChange={(e) =>
                 updateWorkload({ infrastructureRequirements: e.target.value })
               }
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+              className={inputClass}
             >
               {INFRASTRUCTURE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -196,13 +199,13 @@ export default function WorkloadForm({ showSaveScenario = true }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Budget Profile
             </label>
             <select
               value={workload.budgetLevel}
               onChange={(e) => updateWorkload({ budgetLevel: e.target.value })}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+              className={inputClass}
             >
               {BUDGET_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -213,13 +216,13 @@ export default function WorkloadForm({ showSaveScenario = true }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Security & Compliance
             </label>
             <select
               value={workload.securityLevel}
               onChange={(e) => updateWorkload({ securityLevel: e.target.value })}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+              className={inputClass}
             >
               {SECURITY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -230,7 +233,7 @@ export default function WorkloadForm({ showSaveScenario = true }) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Storage (GB / month) — ₹{config.rateCard.storage.monthlyPerGb}/GB
             </label>
             <input
@@ -243,12 +246,12 @@ export default function WorkloadForm({ showSaveScenario = true }) {
                   storageGb: Math.max(0, Number(e.target.value) || 0),
                 })
               }
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Data Transfer Out (GB / month) — ₹
               {config.rateCard.dataTransferOut.perGb}/GB
             </label>
@@ -262,18 +265,18 @@ export default function WorkloadForm({ showSaveScenario = true }) {
                   dataOutGb: Math.max(0, Number(e.target.value) || 0),
                 })
               }
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               IaaS VM Size (for cost comparison)
             </label>
             <select
               value={workload.vmSize}
               onChange={(e) => updateWorkload({ vmSize: e.target.value })}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+              className={inputClass}
             >
               {Object.values(config.rateCard.iaas).map((vm) => (
                 <option key={vm.id} value={vm.id}>
@@ -285,16 +288,22 @@ export default function WorkloadForm({ showSaveScenario = true }) {
           </div>
         </div>
 
-        {/* Control & Residency Checkboxes */}
-        <div className="grid gap-3 rounded-md border border-slate-200 bg-slate-50 p-3.5 sm:grid-cols-3">
-          <label className="flex cursor-pointer items-start gap-2.5 text-sm">
+        {/* Control & Residency Toggle Cards */}
+        <div className="grid gap-3 sm:grid-cols-3">
+          <label
+            className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-sm transition-colors ${
+              workload.osLevelControl
+                ? "border-blue-200 bg-blue-50/50"
+                : "border-slate-200 bg-slate-50/60 hover:bg-slate-50"
+            }`}
+          >
             <input
               type="checkbox"
               checked={workload.osLevelControl}
               onChange={(e) =>
                 updateWorkload({ osLevelControl: e.target.checked })
               }
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-navy-700 focus:ring-navy-600"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
             />
             <span>
               <span className="font-medium text-slate-900">
@@ -306,14 +315,20 @@ export default function WorkloadForm({ showSaveScenario = true }) {
             </span>
           </label>
 
-          <label className="flex cursor-pointer items-start gap-2.5 text-sm">
+          <label
+            className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-sm transition-colors ${
+              workload.dataOnCampus
+                ? "border-blue-200 bg-blue-50/50"
+                : "border-slate-200 bg-slate-50/60 hover:bg-slate-50"
+            }`}
+          >
             <input
               type="checkbox"
               checked={workload.dataOnCampus}
               onChange={(e) =>
                 updateWorkload({ dataOnCampus: e.target.checked })
               }
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-navy-700 focus:ring-navy-600"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
             />
             <span>
               <span className="font-medium text-slate-900">
@@ -325,14 +340,20 @@ export default function WorkloadForm({ showSaveScenario = true }) {
             </span>
           </label>
 
-          <label className="flex cursor-pointer items-start gap-2.5 text-sm">
+          <label
+            className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-sm transition-colors ${
+              workload.communityShared
+                ? "border-blue-200 bg-blue-50/50"
+                : "border-slate-200 bg-slate-50/60 hover:bg-slate-50"
+            }`}
+          >
             <input
               type="checkbox"
               checked={workload.communityShared}
               onChange={(e) =>
                 updateWorkload({ communityShared: e.target.checked })
               }
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-navy-700 focus:ring-navy-600"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#2563EB] focus:ring-[#2563EB]"
             />
             <span>
               <span className="font-medium text-slate-900">
@@ -346,19 +367,19 @@ export default function WorkloadForm({ showSaveScenario = true }) {
         </div>
 
         {/* 24-Hour Traffic Curve */}
-        <div>
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-slate-700">
+        <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-slate-700">
                 24-Hour Traffic Curve (req/s)
               </span>
-              <Badge variant="navy">Peak: {peakTraffic} req/s</Badge>
+              <Badge variant="blue">Peak: {peakTraffic} req/s</Badge>
               <Badge variant="slate">Avg: {avgTraffic} req/s</Badge>
             </div>
             <button
               type="button"
               onClick={() => setShowTrafficGrid((prev) => !prev)}
-              className="text-xs font-medium text-navy-700 hover:underline"
+              className="text-xs font-medium text-[#2563EB] hover:underline"
             >
               {showTrafficGrid ? "Hide hourly inputs" : "Edit 24 hourly values"}
             </button>
@@ -376,7 +397,7 @@ export default function WorkloadForm({ showSaveScenario = true }) {
                     min="0"
                     value={val}
                     onChange={(e) => handleHourlyChange(hour, e.target.value)}
-                    className="w-full rounded border border-slate-300 px-1.5 py-1 text-xs text-slate-900 focus:border-navy-600 focus:outline-none focus:ring-1 focus:ring-navy-600"
+                    className="w-full rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-900 tabular-nums focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
               ))}
@@ -414,9 +435,9 @@ export default function WorkloadForm({ showSaveScenario = true }) {
       {saveOpen && (
         <form
           onSubmit={handleSaveScenario}
-          className="mt-4 space-y-3 rounded-md border border-slate-200 bg-slate-50 p-4"
+          className="animate-fade-in mt-4 space-y-3 rounded-xl border border-blue-100 bg-blue-50/40 p-4"
         >
-          <div className="text-sm font-medium text-slate-900">
+          <div className="text-sm font-semibold text-slate-900">
             Save scenario to cloud database
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -425,14 +446,14 @@ export default function WorkloadForm({ showSaveScenario = true }) {
               placeholder="Scenario name (e.g., ABES ERP Peak Day)"
               value={scenarioName}
               onChange={(e) => setScenarioName(e.target.value)}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-600 focus:outline-none"
+              className={inputClass}
             />
             <input
               type="text"
               placeholder="Optional description"
               value={scenarioDesc}
               onChange={(e) => setScenarioDesc(e.target.value)}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-600 focus:outline-none"
+              className={inputClass}
             />
           </div>
           <div className="flex gap-2">

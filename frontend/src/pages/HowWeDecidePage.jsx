@@ -14,7 +14,7 @@ export default function HowWeDecidePage() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in space-y-6">
       <PageHeader
         title="How We Decide"
         description="Complete rulebook, system parameters, and ABES Cloud rate card loaded directly from the backend configuration."
@@ -23,7 +23,7 @@ export default function HowWeDecidePage() {
       {/* System Parameters + Rate Card */}
       <div className="grid gap-6 lg:grid-cols-2">
         <Card padding="p-0" className="overflow-hidden">
-          <div className="border-b border-slate-200 px-5 py-4">
+          <div className="border-b border-slate-200/80 px-5 py-4">
             <h2 className="text-base font-semibold text-slate-900">
               System Parameters
             </h2>
@@ -35,33 +35,33 @@ export default function HowWeDecidePage() {
             <tbody className="divide-y divide-slate-100">
               <tr>
                 <td className="px-5 py-3 text-slate-600">Target utilisation</td>
-                <td className="px-5 py-3 text-right font-semibold">
+                <td className="px-5 py-3 text-right font-semibold tabular-nums">
                   {Math.round(config.systemParameters.targetUtilisation * 100)}%
                   per instance
                 </td>
               </tr>
               <tr>
                 <td className="px-5 py-3 text-slate-600">Minimum instances</td>
-                <td className="px-5 py-3 text-right font-semibold">
+                <td className="px-5 py-3 text-right font-semibold tabular-nums">
                   {config.systemParameters.minInstances}, at every hour
                 </td>
               </tr>
               <tr>
                 <td className="px-5 py-3 text-slate-600">Scale-up delay</td>
-                <td className="px-5 py-3 text-right font-semibold">
+                <td className="px-5 py-3 text-right font-semibold tabular-nums">
                   {config.systemParameters.scaleUpDelayHours} hour
                 </td>
               </tr>
               <tr>
                 <td className="px-5 py-3 text-slate-600">Billing month</td>
-                <td className="px-5 py-3 text-right font-semibold">
+                <td className="px-5 py-3 text-right font-semibold tabular-nums">
                   {config.systemParameters.daysPerMonth} days (
                   {config.systemParameters.hoursPerMonth} hours)
                 </td>
               </tr>
               <tr>
                 <td className="px-5 py-3 text-slate-600">Scaling formula</td>
-                <td className="px-5 py-3 text-right font-mono text-xs">
+                <td className="px-5 py-3 text-right font-mono text-xs text-[#2563EB]">
                   ceil(rps / (cap × 0.70))
                 </td>
               </tr>
@@ -70,7 +70,7 @@ export default function HowWeDecidePage() {
         </Card>
 
         <Card padding="p-0" className="overflow-hidden">
-          <div className="border-b border-slate-200 px-5 py-4">
+          <div className="border-b border-slate-200/80 px-5 py-4">
             <h2 className="text-base font-semibold text-slate-900">
               ABES Cloud Rate Card (Fictional)
             </h2>
@@ -79,7 +79,7 @@ export default function HowWeDecidePage() {
             </p>
           </div>
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500">
+            <thead className="bg-slate-50/80 text-slate-500">
               <tr>
                 <th className="px-4 py-2.5">Option</th>
                 <th className="px-4 py-2.5">Price</th>
@@ -92,15 +92,17 @@ export default function HowWeDecidePage() {
                   <td className="px-4 py-2.5 font-medium">
                     {vm.name} ({vm.specs})
                   </td>
-                  <td className="px-4 py-2.5">₹{vm.hourlyRate} / hr</td>
-                  <td className="px-4 py-2.5 text-right">
+                  <td className="px-4 py-2.5 tabular-nums">
+                    ₹{vm.hourlyRate} / hr
+                  </td>
+                  <td className="px-4 py-2.5 text-right tabular-nums">
                     {vm.capacityRps} req/s
                   </td>
                 </tr>
               ))}
               <tr>
                 <td className="px-4 py-2.5 font-medium">Reserved IaaS</td>
-                <td className="px-4 py-2.5">
+                <td className="px-4 py-2.5 tabular-nums">
                   {config.rateCard.reservedIaas.discountFraction * 100}% off,
                   720 hrs/mo
                 </td>
@@ -108,41 +110,41 @@ export default function HowWeDecidePage() {
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-medium">PaaS app instance</td>
-                <td className="px-4 py-2.5">
+                <td className="px-4 py-2.5 tabular-nums">
                   ₹{config.rateCard.paas.hourlyRate} / hr
                 </td>
-                <td className="px-4 py-2.5 text-right">
+                <td className="px-4 py-2.5 text-right tabular-nums">
                   {config.rateCard.paas.capacityRps} req/s
                 </td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-medium">SaaS subscription</td>
-                <td className="px-4 py-2.5">
+                <td className="px-4 py-2.5 tabular-nums">
                   ₹{config.rateCard.saas.monthlyPerUser} / user / mo
                 </td>
                 <td className="px-4 py-2.5 text-right">Unlimited</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-medium">On-premise server</td>
-                <td className="px-4 py-2.5">
+                <td className="px-4 py-2.5 tabular-nums">
                   {formatINR(config.rateCard.onPremise.oneTimeCost)} /{" "}
                   {config.rateCard.onPremise.amortizationMonths} mo +{" "}
                   {formatINR(config.rateCard.onPremise.monthlyPowerAndUpkeep)}/mo
                 </td>
-                <td className="px-4 py-2.5 text-right">
+                <td className="px-4 py-2.5 text-right tabular-nums">
                   {config.rateCard.onPremise.capacityRps} req/s
                 </td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-medium">Storage</td>
-                <td className="px-4 py-2.5">
+                <td className="px-4 py-2.5 tabular-nums">
                   ₹{config.rateCard.storage.monthlyPerGb} / GB-month
                 </td>
                 <td className="px-4 py-2.5 text-right">—</td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-medium">Data transfer out</td>
-                <td className="px-4 py-2.5">
+                <td className="px-4 py-2.5 tabular-nums">
                   ₹{config.rateCard.dataTransferOut.perGb} / GB
                 </td>
                 <td className="px-4 py-2.5 text-right">—</td>
@@ -154,16 +156,16 @@ export default function HowWeDecidePage() {
 
       {/* Rules Tables */}
       <Card padding="p-0" className="overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-4">
+        <div className="border-b border-slate-200/80 px-5 py-4">
           <h2 className="text-base font-semibold text-slate-900">
             Service Model Rules (Evaluated in Priority Order)
           </h2>
         </div>
         <div className="divide-y divide-slate-100">
           {serviceRules.map((rule) => (
-            <div key={rule.id} className="p-5">
+            <div key={rule.id} className="p-5 transition-colors hover:bg-slate-50/60">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="navy">{rule.id}</Badge>
+                <Badge variant="blue">{rule.id}</Badge>
                 <span className="font-semibold text-slate-900">
                   {rule.title}
                 </span>
@@ -179,16 +181,16 @@ export default function HowWeDecidePage() {
       </Card>
 
       <Card padding="p-0" className="overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-4">
+        <div className="border-b border-slate-200/80 px-5 py-4">
           <h2 className="text-base font-semibold text-slate-900">
             Deployment Model Rules (Evaluated in Priority Order)
           </h2>
         </div>
         <div className="divide-y divide-slate-100">
           {deploymentRules.map((rule) => (
-            <div key={rule.id} className="p-5">
+            <div key={rule.id} className="p-5 transition-colors hover:bg-slate-50/60">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="navy">{rule.id}</Badge>
+                <Badge variant="blue">{rule.id}</Badge>
                 <span className="font-semibold text-slate-900">
                   {rule.title}
                 </span>

@@ -8,8 +8,8 @@ import {
   Button,
   Card,
   ErrorBanner,
-  LoadingSpinner,
   PageHeader,
+  SkeletonCard,
 } from "../components/common/UI";
 
 export default function ScenariosPage() {
@@ -49,13 +49,13 @@ export default function ScenariosPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in space-y-6">
       <PageHeader
         title="Saved Scenarios"
         description="Persisted in your free-tier cloud Postgres database (Neon / Supabase). Every scenario has a shareable URL."
         actions={
           <Button variant="secondary" size="sm" onClick={load}>
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             Refresh
           </Button>
         }
@@ -70,10 +70,14 @@ export default function ScenariosPage() {
       )}
 
       {loading ? (
-        <LoadingSpinner label="Fetching scenarios from cloud database..." />
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <SkeletonCard rows={4} />
+          <SkeletonCard rows={4} />
+          <SkeletonCard rows={4} />
+        </div>
       ) : scenarios.length === 0 && !error ? (
-        <Card className="text-center py-12">
-          <p className="text-sm font-medium text-slate-800">
+        <Card className="py-12 text-center">
+          <p className="text-sm font-semibold text-slate-800">
             No saved scenarios yet
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -89,25 +93,29 @@ export default function ScenariosPage() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {scenarios.map((s) => (
-            <Card key={s.id} className="flex flex-col justify-between gap-4">
+            <Card
+              key={s.id}
+              interactive
+              className="flex flex-col justify-between gap-4"
+            >
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="text-base font-semibold text-slate-900">
                       {s.name}
                     </h3>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="mt-0.5 text-[11px] text-slate-400">
                       {formatDate(s.createdAt)} · ID:{" "}
                       <span className="font-mono">{s.id}</span>
                     </p>
                   </div>
-                  <Badge variant="navy">{s.summary?.serviceModel || "—"}</Badge>
+                  <Badge variant="blue">{s.summary?.serviceModel || "—"}</Badge>
                 </div>
                 {s.description && (
                   <p className="mt-2 text-xs text-slate-600">{s.description}</p>
                 )}
 
-                <dl className="mt-3 grid grid-cols-2 gap-2 rounded-md border border-slate-100 bg-slate-50 p-3 text-xs">
+                <dl className="mt-3.5 grid grid-cols-2 gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-xs">
                   <div>
                     <dt className="text-slate-500">Deployment</dt>
                     <dd className="font-medium text-slate-900">
@@ -116,19 +124,19 @@ export default function ScenariosPage() {
                   </div>
                   <div>
                     <dt className="text-slate-500">Lowest / mo</dt>
-                    <dd className="font-semibold text-savings-700">
+                    <dd className="font-semibold text-emerald-700 tabular-nums">
                       {formatINR(s.summary?.cheapestOptionTotal)}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-slate-500">Peak Traffic</dt>
-                    <dd className="font-medium text-slate-900">
+                    <dd className="font-medium text-slate-900 tabular-nums">
                       {s.summary?.peakRps ?? "—"} req/s
                     </dd>
                   </div>
                   <div>
                     <dt className="text-slate-500">SLA Breaches</dt>
-                    <dd className="font-medium text-slate-900">
+                    <dd className="font-medium text-slate-900 tabular-nums">
                       {s.summary?.slaBreachCount ?? 0} hr(s)
                     </dd>
                   </div>

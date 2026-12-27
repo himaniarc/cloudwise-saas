@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Calculator,
   Cloud,
+  SlidersHorizontal,
   TrendingDown,
 } from "lucide-react";
 import {
@@ -27,6 +28,13 @@ import {
   StatCard,
 } from "../components/common/UI";
 
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
+
 export default function DashboardPage() {
   const { estimate, config } = useCloudWise();
   if (!estimate || !config) return null;
@@ -34,27 +42,32 @@ export default function DashboardPage() {
   const { recommendation, costs, simulation } = estimate;
 
   const chartData = costs.options.map((opt) => ({
-    name: opt.category === "IaaS" ? opt.name.replace("IaaS VM ", "VM ") : opt.category,
+    name:
+      opt.category === "IaaS"
+        ? opt.name.replace("IaaS VM ", "VM ")
+        : opt.category,
     Compute: Math.round(opt.compute),
     Storage: Math.round(opt.storage),
     Transfer: Math.round(opt.transfer),
   }));
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in space-y-6">
       <PageHeader
-        title="Dashboard Overview"
-        description="Executive summary of your active workload recommendation, ABES Cloud costs, and 24-hour elasticity."
+        title={`${getGreeting()}, Welcome to CloudWise 👋`}
+        description="Analyze workloads, compare ABES Cloud costs, and simulate 24-hour auto-scaling."
         actions={
           <>
             <Link to="/advisor">
               <Button variant="secondary" size="sm">
+                <SlidersHorizontal className="h-3.5 w-3.5" />
                 Edit Workload
               </Button>
             </Link>
             <Link to="/simulator">
               <Button size="sm">
-                Open Simulator <ArrowRight className="h-3.5 w-3.5" />
+                Open Simulator
+                <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             </Link>
           </>
@@ -66,7 +79,7 @@ export default function DashboardPage() {
           label="Recommended Service"
           value={recommendation.serviceModel.recommended}
           subtext={`Deployment: ${recommendation.deploymentModel.recommended}`}
-          accent="navy"
+          accent="blue"
           icon={Cloud}
         />
         <StatCard
@@ -96,7 +109,7 @@ export default function DashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">
                 30-Day Monthly Cost Breakdown (ABES Cloud)
@@ -107,9 +120,10 @@ export default function DashboardPage() {
             </div>
             <Link
               to="/cost-calculator"
-              className="text-xs font-medium text-navy-700 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:underline"
             >
               View full breakdown
+              <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
           <div className="h-72 w-full">
@@ -132,15 +146,21 @@ export default function DashboardPage() {
                 <Tooltip
                   formatter={(value) => formatINR(value)}
                   contentStyle={{
-                    borderRadius: "8px",
+                    borderRadius: "10px",
                     border: "1px solid #e2e8f0",
+                    boxShadow: "0 4px 12px rgba(15,23,42,0.08)",
                     fontSize: "12px",
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "6px" }} />
-                <Bar dataKey="Compute" stackId="a" fill="#1e3a8a" />
+                <Bar dataKey="Compute" stackId="a" fill="#2563EB" />
                 <Bar dataKey="Storage" stackId="a" fill="#64748b" />
-                <Bar dataKey="Transfer" stackId="a" fill="#16a34a" radius={[4, 4, 0, 0]} />
+                <Bar
+                  dataKey="Transfer"
+                  stackId="a"
+                  fill="#10b981"
+                  radius={[4, 4, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -152,7 +172,7 @@ export default function DashboardPage() {
               <h2 className="text-base font-semibold text-slate-900">
                 System Parameters
               </h2>
-              <Badge variant="navy">Problem #{config.meta.problem}</Badge>
+              <Badge variant="blue">Problem #{config.meta.problem}</Badge>
             </div>
             <p className="mt-1 text-xs text-slate-500">
               Official CloudWise values enforced across every calculation.
@@ -160,31 +180,31 @@ export default function DashboardPage() {
 
             <dl className="mt-4 divide-y divide-slate-100 text-sm">
               <div className="flex justify-between py-2.5">
-                <dt className="text-slate-600">Target utilisation</dt>
-                <dd className="font-semibold text-slate-900">
+                <dt className="text-slate-500">Target utilisation</dt>
+                <dd className="font-semibold text-slate-900 tabular-nums">
                   {Math.round(config.systemParameters.targetUtilisation * 100)}%
                 </dd>
               </div>
               <div className="flex justify-between py-2.5">
-                <dt className="text-slate-600">Minimum instances</dt>
-                <dd className="font-semibold text-slate-900">
+                <dt className="text-slate-500">Minimum instances</dt>
+                <dd className="font-semibold text-slate-900 tabular-nums">
                   {config.systemParameters.minInstances} / hour
                 </dd>
               </div>
               <div className="flex justify-between py-2.5">
-                <dt className="text-slate-600">Scale-up delay</dt>
-                <dd className="font-semibold text-slate-900">
+                <dt className="text-slate-500">Scale-up delay</dt>
+                <dd className="font-semibold text-slate-900 tabular-nums">
                   {config.systemParameters.scaleUpDelayHours} hour
                 </dd>
               </div>
               <div className="flex justify-between py-2.5">
-                <dt className="text-slate-600">Peak-to-average ratio</dt>
-                <dd className="font-semibold text-slate-900">
+                <dt className="text-slate-500">Peak-to-average ratio</dt>
+                <dd className="font-semibold text-slate-900 tabular-nums">
                   {recommendation.trafficMetrics.peakToAvgRatio}×
                 </dd>
               </div>
               <div className="flex justify-between py-2.5">
-                <dt className="text-slate-600">Roll Number</dt>
+                <dt className="text-slate-500">Roll Number</dt>
                 <dd className="font-mono text-xs font-semibold text-slate-900">
                   {config.meta.rollNo}
                 </dd>
@@ -192,7 +212,7 @@ export default function DashboardPage() {
             </dl>
           </div>
 
-          <div className="mt-4 flex flex-col gap-2">
+          <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
             <Link to="/how-we-decide">
               <Button variant="secondary" size="sm" className="w-full">
                 Read Decision Rules

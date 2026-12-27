@@ -13,11 +13,14 @@ import {
   YAxis,
 } from "recharts";
 import {
+  Activity,
   AlertTriangle,
   ArrowDownRight,
   ArrowUpRight,
+  Gauge,
   Play,
   RotateCcw,
+  TrendingDown,
 } from "lucide-react";
 import { useCloudWise } from "../context/CloudWiseContext";
 import { formatINR, formatNumber } from "../utils/formatters";
@@ -74,19 +77,19 @@ export default function SimulatorPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in space-y-6">
       <PageHeader
         title="24-Hour Auto-scaling Simulator"
         description={`Simulating ${activeSim.label} (${activeSim.instanceCapacity} req/s capacity, ${activeSim.parameters.targetUtilisationPct}% target utilisation, ${activeSim.parameters.scaleUpDelayHours}h scale-up delay).`}
         actions={
           <>
-            <div className="flex rounded-md border border-slate-300 bg-white p-0.5 text-xs">
+            <div className="flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs shadow-sm">
               <button
                 type="button"
                 onClick={() => setModelTab("primary")}
-                className={`rounded px-2.5 py-1 font-medium ${
+                className={`rounded-md px-2.5 py-1.5 font-medium transition-colors ${
                   modelTab === "primary"
-                    ? "bg-navy-700 text-white"
+                    ? "bg-[#2563EB] text-white"
                     : "text-slate-600 hover:bg-slate-100"
                 }`}
               >
@@ -95,9 +98,9 @@ export default function SimulatorPage() {
               <button
                 type="button"
                 onClick={() => setModelTab("iaas")}
-                className={`rounded px-2.5 py-1 font-medium ${
+                className={`rounded-md px-2.5 py-1.5 font-medium transition-colors ${
                   modelTab === "iaas"
-                    ? "bg-navy-700 text-white"
+                    ? "bg-[#2563EB] text-white"
                     : "text-slate-600 hover:bg-slate-100"
                 }`}
               >
@@ -106,9 +109,9 @@ export default function SimulatorPage() {
               <button
                 type="button"
                 onClick={() => setModelTab("paas")}
-                className={`rounded px-2.5 py-1 font-medium ${
+                className={`rounded-md px-2.5 py-1.5 font-medium transition-colors ${
                   modelTab === "paas"
-                    ? "bg-navy-700 text-white"
+                    ? "bg-[#2563EB] text-white"
                     : "text-slate-600 hover:bg-slate-100"
                 }`}
               >
@@ -137,13 +140,17 @@ export default function SimulatorPage() {
           label="Over-provisioning Waste"
           value={`${formatNumber(activeSim.summary.overProvisioningWastePct)}%`}
           subtext={`${activeSim.summary.elasticInstanceHours} vs ${activeSim.summary.fixedPeakInstanceHours} inst-hrs/day`}
-          accent="navy"
+          accent="blue"
+          icon={Gauge}
         />
         <StatCard
           label="Money Saved by Scaling"
           value={formatINR(activeSim.summary.monthlySavings)}
-          subtext={`${formatINR(activeSim.summary.dailySavings || activeSim.summary.monthlySavings / 30)}/day · ${formatNumber(activeSim.summary.savingsPct)}% lower`}
+          subtext={`${formatINR(
+            activeSim.summary.dailySavings || activeSim.summary.monthlySavings / 30
+          )}/day · ${formatNumber(activeSim.summary.savingsPct)}% lower`}
           accent="green"
+          icon={TrendingDown}
         />
         <StatCard
           label="SLA Breach Hours"
@@ -155,7 +162,10 @@ export default function SimulatorPage() {
         <StatCard
           label="Scaling Events"
           value={`${activeSim.summary.scaleUpCount} up / ${activeSim.summary.scaleDownCount} down`}
-          subtext={`Avg CPU utilisation: ${formatNumber(activeSim.summary.avgCpuUtilizationPct)}%`}
+          subtext={`Avg CPU utilisation: ${formatNumber(
+            activeSim.summary.avgCpuUtilizationPct
+          )}%`}
+          icon={Activity}
         />
       </div>
 
@@ -173,7 +183,7 @@ export default function SimulatorPage() {
               {activeSim.parameters.minInstances}.
             </p>
           </div>
-          <Badge variant="slate">Hour {visibleHourly.length} / 24</Badge>
+          <Badge variant="blue">Hour {visibleHourly.length} / 24</Badge>
         </div>
 
         <div className="h-72 w-full">
@@ -193,8 +203,9 @@ export default function SimulatorPage() {
               />
               <Tooltip
                 contentStyle={{
-                  borderRadius: "8px",
+                  borderRadius: "10px",
                   border: "1px solid #e2e8f0",
+                  boxShadow: "0 4px 12px rgba(15,23,42,0.08)",
                   fontSize: "12px",
                 }}
               />
@@ -212,7 +223,7 @@ export default function SimulatorPage() {
                 type="stepAfter"
                 dataKey="neededInstances"
                 name="Instances Needed"
-                stroke="#1e3a8a"
+                stroke="#2563EB"
                 strokeWidth={2}
                 dot={{ r: 2 }}
               />
@@ -220,7 +231,7 @@ export default function SimulatorPage() {
                 type="stepAfter"
                 dataKey="servingInstances"
                 name="Active Serving (w/ 1h delay)"
-                stroke="#16a34a"
+                stroke="#10b981"
                 strokeWidth={2}
                 dot={{ r: 2.5 }}
               />
@@ -250,7 +261,7 @@ export default function SimulatorPage() {
                 <Tooltip
                   formatter={(v) => [`${v} req/s`, "Traffic"]}
                   contentStyle={{
-                    borderRadius: "8px",
+                    borderRadius: "10px",
                     border: "1px solid #e2e8f0",
                     fontSize: "12px",
                   }}
@@ -258,8 +269,8 @@ export default function SimulatorPage() {
                 <Area
                   type="monotone"
                   dataKey="rps"
-                  stroke="#1e3a8a"
-                  fill="#dbe6fe"
+                  stroke="#2563EB"
+                  fill="#dbeafe"
                   strokeWidth={2}
                 />
               </AreaChart>
@@ -291,27 +302,27 @@ export default function SimulatorPage() {
                 <Tooltip
                   formatter={(v) => [`${v}%`, "CPU Utilisation"]}
                   contentStyle={{
-                    borderRadius: "8px",
+                    borderRadius: "10px",
                     border: "1px solid #e2e8f0",
                     fontSize: "12px",
                   }}
                 />
                 <ReferenceLine
                   y={activeSim.parameters.targetUtilisationPct}
-                  stroke="#dc2626"
+                  stroke="#e11d48"
                   strokeDasharray="4 4"
                   label={{
                     value: `Target ${activeSim.parameters.targetUtilisationPct}%`,
                     position: "insideTopRight",
-                    fill: "#dc2626",
+                    fill: "#e11d48",
                     fontSize: 10,
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="cpuUtilizationPct"
-                  stroke="#16a34a"
-                  fill="#dcfce7"
+                  stroke="#10b981"
+                  fill="#d1fae5"
                   strokeWidth={2}
                 />
               </AreaChart>
@@ -323,7 +334,7 @@ export default function SimulatorPage() {
       {/* SLA Breach Hours & Scaling Event Log */}
       <div className="grid gap-6 lg:grid-cols-2">
         <Card padding="p-0" className="overflow-hidden">
-          <div className="border-b border-slate-200 px-5 py-4">
+          <div className="border-b border-slate-200/80 px-5 py-4">
             <h2 className="text-base font-semibold text-slate-900">
               SLA Breach Hours ({activeSim.slaBreachHours.length})
             </h2>
@@ -333,13 +344,13 @@ export default function SimulatorPage() {
             </p>
           </div>
           {activeSim.slaBreachHours.length === 0 ? (
-            <div className="p-5 text-sm text-savings-700">
+            <div className="p-5 text-sm text-emerald-700">
               No SLA breach hours detected on this traffic curve.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-500">
+                <thead className="bg-slate-50/80 text-slate-500">
                   <tr>
                     <th className="px-4 py-2.5">Hour</th>
                     <th className="px-4 py-2.5 text-right">Traffic</th>
@@ -350,18 +361,20 @@ export default function SimulatorPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {activeSim.slaBreachHours.map((b) => (
-                    <tr key={b.hour} className="bg-red-50/40">
-                      <td className="px-4 py-2.5 font-medium text-red-700">
+                    <tr key={b.hour} className="bg-rose-50/40">
+                      <td className="px-4 py-2.5 font-medium text-rose-700">
                         {b.hourLabel}
                       </td>
-                      <td className="px-4 py-2.5 text-right">{b.rps} req/s</td>
-                      <td className="px-4 py-2.5 text-right">
+                      <td className="px-4 py-2.5 text-right tabular-nums">
+                        {b.rps} req/s
+                      </td>
+                      <td className="px-4 py-2.5 text-right tabular-nums">
                         {b.servingInstances}
                       </td>
-                      <td className="px-4 py-2.5 text-right font-semibold">
+                      <td className="px-4 py-2.5 text-right font-semibold tabular-nums">
                         {b.neededInstances}
                       </td>
-                      <td className="px-4 py-2.5 text-right font-medium text-red-700">
+                      <td className="px-4 py-2.5 text-right font-medium text-rose-700 tabular-nums">
                         {b.deficitRps} req/s
                       </td>
                     </tr>
@@ -373,7 +386,7 @@ export default function SimulatorPage() {
         </Card>
 
         <Card padding="p-0" className="overflow-hidden">
-          <div className="border-b border-slate-200 px-5 py-4">
+          <div className="border-b border-slate-200/80 px-5 py-4">
             <h2 className="text-base font-semibold text-slate-900">
               Scaling Events Log ({activeSim.scalingEvents.length})
             </h2>
@@ -386,17 +399,17 @@ export default function SimulatorPage() {
               Flat workload — no scaling transitions occurred.
             </div>
           ) : (
-            <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+            <div className="max-h-72 divide-y divide-slate-100 overflow-y-auto">
               {activeSim.scalingEvents.map((ev, idx) => (
                 <div
                   key={`${ev.hour}-${idx}`}
-                  className="flex items-start justify-between gap-3 px-5 py-3 text-xs"
+                  className="flex items-start justify-between gap-3 px-5 py-3 text-xs transition-colors hover:bg-slate-50/80"
                 >
                   <div className="flex items-start gap-2.5">
                     {ev.type === "scale_up" ? (
                       <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                     ) : (
-                      <ArrowDownRight className="mt-0.5 h-4 w-4 shrink-0 text-savings-600" />
+                      <ArrowDownRight className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                     )}
                     <div>
                       <div className="font-medium text-slate-900">

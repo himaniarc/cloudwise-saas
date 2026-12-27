@@ -20,6 +20,9 @@ import {
   PageHeader,
 } from "../components/common/UI";
 
+const selectClass =
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20";
+
 export default function CompareScenariosPage() {
   const [scenarios, setScenarios] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -68,7 +71,10 @@ export default function CompareScenariosPage() {
   const chartData =
     leftFull && rightFull
       ? leftFull.result.costs.options.map((opt, idx) => ({
-          name: opt.category === "IaaS" ? opt.name.replace("IaaS VM ", "VM ") : opt.category,
+          name:
+            opt.category === "IaaS"
+              ? opt.name.replace("IaaS VM ", "VM ")
+              : opt.category,
           [leftFull.name]: Math.round(opt.total),
           [rightFull.name]: Math.round(
             rightFull.result.costs.options[idx]?.total || 0
@@ -77,7 +83,7 @@ export default function CompareScenariosPage() {
       : [];
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in space-y-6">
       <PageHeader
         title="Compare Scenarios"
         description="Side-by-side comparison of any two saved scenarios from your cloud database."
@@ -87,7 +93,7 @@ export default function CompareScenariosPage() {
 
       {scenarios.length < 2 && !error ? (
         <Card className="py-12 text-center">
-          <p className="text-sm font-medium text-slate-800">
+          <p className="text-sm font-semibold text-slate-800">
             Save at least 2 scenarios to compare side by side
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -104,13 +110,13 @@ export default function CompareScenariosPage() {
           <Card>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="mb-1.5 block text-xs font-medium text-slate-700">
                   Scenario A
                 </label>
                 <select
                   value={leftId}
                   onChange={(e) => setLeftId(e.target.value)}
-                  className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-600 focus:outline-none"
+                  className={selectClass}
                 >
                   {scenarios.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -120,13 +126,13 @@ export default function CompareScenariosPage() {
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="mb-1.5 block text-xs font-medium text-slate-700">
                   Scenario B
                 </label>
                 <select
                   value={rightId}
                   onChange={(e) => setRightId(e.target.value)}
-                  className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-600 focus:outline-none"
+                  className={selectClass}
                 >
                   {scenarios.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -143,7 +149,7 @@ export default function CompareScenariosPage() {
               <Card padding="p-0" className="overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium uppercase text-slate-500">
+                    <thead className="border-b border-slate-200/80 bg-slate-50/80 text-xs font-medium uppercase text-slate-500">
                       <tr>
                         <th className="px-5 py-3">Metric</th>
                         <th className="px-5 py-3">{leftFull.name}</th>
@@ -153,10 +159,10 @@ export default function CompareScenariosPage() {
                     <tbody className="divide-y divide-slate-100">
                       <tr>
                         <td className="px-5 py-3 text-slate-600">Service Model</td>
-                        <td className="px-5 py-3 font-medium text-navy-700">
+                        <td className="px-5 py-3 font-semibold text-[#2563EB]">
                           {leftFull.result.recommendation.serviceModel.recommended}
                         </td>
-                        <td className="px-5 py-3 font-medium text-navy-700">
+                        <td className="px-5 py-3 font-semibold text-[#2563EB]">
                           {rightFull.result.recommendation.serviceModel.recommended}
                         </td>
                       </tr>
@@ -170,46 +176,52 @@ export default function CompareScenariosPage() {
                         </td>
                       </tr>
                       <tr>
-                        <td className="px-5 py-3 text-slate-600">Users / Storage / Egress</td>
-                        <td className="px-5 py-3">
+                        <td className="px-5 py-3 text-slate-600">
+                          Users / Storage / Egress
+                        </td>
+                        <td className="px-5 py-3 tabular-nums">
                           {leftFull.workload.users} / {leftFull.workload.storageGb} GB /{" "}
                           {leftFull.workload.dataOutGb} GB
                         </td>
-                        <td className="px-5 py-3">
+                        <td className="px-5 py-3 tabular-nums">
                           {rightFull.workload.users} / {rightFull.workload.storageGb} GB /{" "}
                           {rightFull.workload.dataOutGb} GB
                         </td>
                       </tr>
                       <tr>
                         <td className="px-5 py-3 text-slate-600">Peak Traffic</td>
-                        <td className="px-5 py-3">
+                        <td className="px-5 py-3 tabular-nums">
                           {leftFull.result.recommendation.trafficMetrics.peakRps} req/s
                         </td>
-                        <td className="px-5 py-3">
+                        <td className="px-5 py-3 tabular-nums">
                           {rightFull.result.recommendation.trafficMetrics.peakRps} req/s
                         </td>
                       </tr>
                       <tr>
-                        <td className="px-5 py-3 text-slate-600">Lowest Monthly Cost</td>
-                        <td className="px-5 py-3 font-semibold text-savings-700">
+                        <td className="px-5 py-3 text-slate-600">
+                          Lowest Monthly Cost
+                        </td>
+                        <td className="px-5 py-3 font-semibold text-emerald-700 tabular-nums">
                           {formatINR(leftFull.result.costs.cheapestOptionTotal)} (
                           {leftFull.result.costs.cheapestOptionName})
                         </td>
-                        <td className="px-5 py-3 font-semibold text-savings-700">
+                        <td className="px-5 py-3 font-semibold text-emerald-700 tabular-nums">
                           {formatINR(rightFull.result.costs.cheapestOptionTotal)} (
                           {rightFull.result.costs.cheapestOptionName})
                         </td>
                       </tr>
                       <tr>
-                        <td className="px-5 py-3 text-slate-600">Over-provisioning Waste</td>
-                        <td className="px-5 py-3">
+                        <td className="px-5 py-3 text-slate-600">
+                          Over-provisioning Waste
+                        </td>
+                        <td className="px-5 py-3 tabular-nums">
                           {formatNumber(
                             leftFull.result.simulation.summary
                               .overProvisioningWastePct
                           )}
                           %
                         </td>
-                        <td className="px-5 py-3">
+                        <td className="px-5 py-3 tabular-nums">
                           {formatNumber(
                             rightFull.result.simulation.summary
                               .overProvisioningWastePct
@@ -219,10 +231,10 @@ export default function CompareScenariosPage() {
                       </tr>
                       <tr>
                         <td className="px-5 py-3 text-slate-600">SLA Breach Hours</td>
-                        <td className="px-5 py-3">
+                        <td className="px-5 py-3 tabular-nums">
                           {leftFull.result.simulation.summary.slaBreachCount}
                         </td>
-                        <td className="px-5 py-3">
+                        <td className="px-5 py-3 tabular-nums">
                           {rightFull.result.simulation.summary.slaBreachCount}
                         </td>
                       </tr>
@@ -252,14 +264,22 @@ export default function CompareScenariosPage() {
                       <Tooltip
                         formatter={(v) => formatINR(v)}
                         contentStyle={{
-                          borderRadius: "8px",
+                          borderRadius: "10px",
                           border: "1px solid #e2e8f0",
                           fontSize: "12px",
                         }}
                       />
-                      <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "6px" }} />
-                      <Bar dataKey={leftFull.name} fill="#1e3a8a" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey={rightFull.name} fill="#16a34a" radius={[4, 4, 0, 0]} />
+                      <Legend wrapperStyle={{ fontSize: "12px" }} />
+                      <Bar
+                        dataKey={leftFull.name}
+                        fill="#2563EB"
+                        radius={[4, 4, 0, 0]}
+                      />
+                      <Bar
+                        dataKey={rightFull.name}
+                        fill="#10b981"
+                        radius={[4, 4, 0, 0]}
+                      />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

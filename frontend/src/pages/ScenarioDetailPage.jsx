@@ -66,7 +66,7 @@ export default function ScenarioDetailPage() {
       <div className="space-y-4">
         <Link
           to="/scenarios"
-          className="inline-flex items-center gap-1.5 text-sm text-navy-700 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2563EB] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Saved Scenarios
         </Link>
@@ -79,11 +79,11 @@ export default function ScenarioDetailPage() {
   const { recommendation, costs, simulation } = scenario.result;
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in space-y-6">
       <div className="no-print">
         <Link
           to="/scenarios"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-navy-700"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-[#2563EB]"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Saved Scenarios
         </Link>
@@ -99,13 +99,17 @@ export default function ScenarioDetailPage() {
           <div className="no-print flex flex-wrap gap-2">
             <Button variant="secondary" size="sm" onClick={handleCopyLink}>
               {copied ? (
-                <Check className="h-3.5 w-3.5 text-savings-600" />
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
               {copied ? "Link Copied" : "Copy Share URL"}
             </Button>
-            <Button variant="secondary" size="sm" onClick={() => window.print()}>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => window.print()}
+            >
               <Printer className="h-3.5 w-3.5" />
               Export PDF
             </Button>
@@ -121,7 +125,7 @@ export default function ScenarioDetailPage() {
         <StatCard
           label="Service / Deployment"
           value={`${recommendation.serviceModel.recommended} · ${recommendation.deploymentModel.recommended}`}
-          accent="navy"
+          accent="blue"
         />
         <StatCard
           label="Lowest Monthly Cost"
@@ -142,14 +146,14 @@ export default function ScenarioDetailPage() {
       </div>
 
       <Card padding="p-0" className="overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-4">
+        <div className="border-b border-slate-200/80 px-5 py-4">
           <h2 className="text-base font-semibold text-slate-900">
             Cost Comparison Snapshot
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-medium uppercase text-slate-500">
+            <thead className="bg-slate-50/80 text-xs font-medium uppercase text-slate-500">
               <tr>
                 <th className="px-5 py-3">Option</th>
                 <th className="px-5 py-3 text-right">Compute</th>
@@ -160,25 +164,25 @@ export default function ScenarioDetailPage() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {costs.options.map((opt) => (
-                <tr key={opt.id}>
+                <tr key={opt.id} className="hover:bg-slate-50/80">
                   <td className="px-5 py-3 font-medium text-slate-900">
                     {opt.name}{" "}
                     {opt.id === costs.cheapestOptionId && (
-                      <Badge variant="green" className="ml-1">
+                      <Badge variant="green" className="ml-1.5">
                         Best
                       </Badge>
                     )}
                   </td>
-                  <td className="px-5 py-3 text-right">
+                  <td className="px-5 py-3 text-right tabular-nums">
                     {formatINR(opt.compute)}
                   </td>
-                  <td className="px-5 py-3 text-right">
+                  <td className="px-5 py-3 text-right tabular-nums">
                     {formatINR(opt.storage)}
                   </td>
-                  <td className="px-5 py-3 text-right">
+                  <td className="px-5 py-3 text-right tabular-nums">
                     {formatINR(opt.transfer)}
                   </td>
-                  <td className="px-5 py-3 text-right font-semibold">
+                  <td className="px-5 py-3 text-right font-semibold tabular-nums">
                     {formatINR(opt.total)}
                   </td>
                 </tr>
@@ -192,24 +196,24 @@ export default function ScenarioDetailPage() {
         <h2 className="text-base font-semibold text-slate-900">
           Recommendation Reasoning
         </h2>
-        <div className="mt-3 grid gap-4 md:grid-cols-2 text-sm">
-          <div>
-            <p className="font-medium text-navy-700">
+        <div className="mt-3 grid gap-4 text-sm md:grid-cols-2">
+          <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-4">
+            <p className="font-semibold text-[#2563EB]">
               Service Model: {recommendation.serviceModel.recommended} (Rule{" "}
               {recommendation.serviceModel.ruleId})
             </p>
-            <ul className="mt-1.5 space-y-1 text-slate-600">
+            <ul className="mt-2 space-y-1 text-slate-600">
               {recommendation.serviceModel.reasons.map((r, i) => (
                 <li key={i}>• {r}</li>
               ))}
             </ul>
           </div>
-          <div>
-            <p className="font-medium text-navy-700">
+          <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-4">
+            <p className="font-semibold text-[#2563EB]">
               Deployment Model: {recommendation.deploymentModel.recommended} (Rule{" "}
               {recommendation.deploymentModel.ruleId})
             </p>
-            <ul className="mt-1.5 space-y-1 text-slate-600">
+            <ul className="mt-2 space-y-1 text-slate-600">
               {recommendation.deploymentModel.reasons.map((r, i) => (
                 <li key={i}>• {r}</li>
               ))}

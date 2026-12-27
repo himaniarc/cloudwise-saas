@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Award, Printer } from "lucide-react";
+import { Award, HardDrive, Layers, Network, Printer } from "lucide-react";
 import { useCloudWise } from "../context/CloudWiseContext";
 import { formatINR } from "../utils/formatters";
 import {
@@ -20,6 +20,9 @@ import {
   PageHeader,
   StatCard,
 } from "../components/common/UI";
+
+const inputClass =
+  "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition-colors focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20";
 
 export default function CostCalculatorPage() {
   const { estimate, workload, updateWorkload, runEstimate, estimateLoading } =
@@ -50,7 +53,7 @@ export default function CostCalculatorPage() {
   }));
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in space-y-6">
       <PageHeader
         title="Cloud Cost Calculator"
         description="30-day (720-hour) comparison strictly using the fictional ABES Cloud rate card. Compute, storage, and transfer are separated."
@@ -71,14 +74,14 @@ export default function CostCalculatorPage() {
       <Card className="no-print">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               IaaS VM Size
             </label>
             <select
               value={workload.vmSize}
               onChange={(e) => handleVmChange(e.target.value)}
               disabled={estimateLoading}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-600 focus:outline-none"
+              className={inputClass}
             >
               <option value="small">Small (2 vCPU, 4 GB · ₹4/hr · 100 req/s)</option>
               <option value="medium">Medium (4 vCPU, 8 GB · ₹8/hr · 200 req/s)</option>
@@ -86,7 +89,7 @@ export default function CostCalculatorPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Users (for SaaS @ ₹{costs.unitRates.saasPerUserMonth}/mo)
             </label>
             <input
@@ -96,11 +99,11 @@ export default function CostCalculatorPage() {
               onChange={(e) =>
                 handleResourceChange("users", Math.max(1, Number(e.target.value)))
               }
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-navy-600 focus:outline-none"
+              className={inputClass}
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Storage GB (₹{costs.unitRates.storagePerGb}/GB-mo)
             </label>
             <input
@@ -108,11 +111,11 @@ export default function CostCalculatorPage() {
               min="0"
               value={workload.storageGb}
               onChange={(e) => handleResourceChange("storageGb", e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-navy-600 focus:outline-none"
+              className={inputClass}
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               Data Transfer Out GB (₹{costs.unitRates.dataTransferOutPerGb}/GB)
             </label>
             <input
@@ -120,7 +123,7 @@ export default function CostCalculatorPage() {
               min="0"
               value={workload.dataOutGb}
               onChange={(e) => handleResourceChange("dataOutGb", e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-navy-600 focus:outline-none"
+              className={inputClass}
             />
           </div>
         </div>
@@ -139,23 +142,26 @@ export default function CostCalculatorPage() {
           label="Shared Storage Cost"
           value={formatINR(costs.sharedResources.storageCost)}
           subtext={`${costs.sharedResources.storageGb} GB × ₹${costs.unitRates.storagePerGb}/GB-mo`}
+          icon={HardDrive}
         />
         <StatCard
           label="Data Transfer Cost"
           value={formatINR(costs.sharedResources.transferCost)}
           subtext={`${costs.sharedResources.dataOutGb} GB × ₹${costs.unitRates.dataTransferOutPerGb}/GB`}
+          icon={Network}
         />
         <StatCard
           label="Optimal Mixed Plan (Bonus)"
           value={formatINR(costs.mixedPlan.optimal.total)}
           subtext={`${costs.mixedPlan.optimal.reservedInstances} reserved + burst on-demand`}
-          accent="navy"
+          accent="blue"
+          icon={Layers}
         />
       </div>
 
       {/* Cost Comparison Table */}
       <Card padding="p-0" className="overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-4">
+        <div className="border-b border-slate-200/80 px-5 py-4">
           <h2 className="text-base font-semibold text-slate-900">
             Monthly Cost Breakdown (30 Days / 720 Hours)
           </h2>
@@ -165,7 +171,7 @@ export default function CostCalculatorPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200/80 bg-slate-50/80 text-xs font-medium uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-5 py-3">Option</th>
                 <th className="px-5 py-3">Capacity / Basis</th>
@@ -181,7 +187,9 @@ export default function CostCalculatorPage() {
                 return (
                   <tr
                     key={opt.id}
-                    className={isBest ? "bg-savings-50/40" : "hover:bg-slate-50"}
+                    className={`transition-colors ${
+                      isBest ? "bg-emerald-50/40" : "hover:bg-slate-50/80"
+                    }`}
                   >
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-2 font-medium text-slate-900">
@@ -225,7 +233,10 @@ export default function CostCalculatorPage() {
         </p>
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={barData} margin={{ top: 10, right: 16, left: 4, bottom: 8 }}>
+            <BarChart
+              data={barData}
+              margin={{ top: 10, right: 16, left: 4, bottom: 8 }}
+            >
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#475569" }} />
               <YAxis
@@ -235,15 +246,21 @@ export default function CostCalculatorPage() {
               <Tooltip
                 formatter={(value) => formatINR(value)}
                 contentStyle={{
-                  borderRadius: "8px",
+                  borderRadius: "10px",
                   border: "1px solid #e2e8f0",
+                  boxShadow: "0 4px 12px rgba(15,23,42,0.08)",
                   fontSize: "12px",
                 }}
               />
               <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "6px" }} />
-              <Bar dataKey="Compute" stackId="a" fill="#1e3a8a" />
+              <Bar dataKey="Compute" stackId="a" fill="#2563EB" />
               <Bar dataKey="Storage" stackId="a" fill="#64748b" />
-              <Bar dataKey="Transfer" stackId="a" fill="#16a34a" radius={[4, 4, 0, 0]} />
+              <Bar
+                dataKey="Transfer"
+                stackId="a"
+                fill="#10b981"
+                radius={[4, 4, 0, 0]}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -256,35 +273,35 @@ export default function CostCalculatorPage() {
             <h2 className="text-base font-semibold text-slate-900">
               Mixed Plan Optimizer (Reserved + On-Demand)
             </h2>
-            <Badge variant="navy">Bonus</Badge>
+            <Badge variant="blue">Bonus</Badge>
           </div>
           <p className="mb-4 text-xs text-slate-500">
             Evaluates every reserved base count (0 to peak) for{" "}
             {costs.mixedPlan.vmName} to find the cheapest combination automatically.
           </p>
 
-          <div className="grid gap-3 rounded-md border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-2">
+          <div className="grid gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 text-sm sm:grid-cols-2">
             <div>
               <span className="text-xs text-slate-500">Optimal Reserved Base</span>
-              <div className="text-lg font-semibold text-navy-700">
+              <div className="text-lg font-semibold text-[#2563EB] tabular-nums">
                 {costs.mixedPlan.optimal.reservedInstances} instance(s)
               </div>
             </div>
             <div>
               <span className="text-xs text-slate-500">Max On-Demand Burst</span>
-              <div className="text-lg font-semibold text-slate-900">
+              <div className="text-lg font-semibold text-slate-900 tabular-nums">
                 {costs.mixedPlan.optimal.maxBurstInstances} instance(s)
               </div>
             </div>
             <div>
               <span className="text-xs text-slate-500">Savings vs All On-Demand</span>
-              <div className="text-base font-semibold text-savings-700">
+              <div className="text-base font-semibold text-emerald-700 tabular-nums">
                 {formatINR(costs.mixedPlan.savingsVsAllOnDemand)} / mo
               </div>
             </div>
             <div>
               <span className="text-xs text-slate-500">Savings vs All Reserved</span>
-              <div className="text-base font-semibold text-savings-700">
+              <div className="text-base font-semibold text-emerald-700 tabular-nums">
                 {formatINR(costs.mixedPlan.savingsVsAllReserved)} / mo
               </div>
             </div>
@@ -309,19 +326,21 @@ export default function CostCalculatorPage() {
                   return (
                     <tr
                       key={c.reservedInstances}
-                      className={isOpt ? "bg-savings-50 font-semibold" : ""}
+                      className={isOpt ? "bg-emerald-50/70 font-semibold" : ""}
                     >
-                      <td className="py-1.5">
+                      <td className="py-2">
                         {c.reservedInstances} {isOpt && "(Best)"}
                       </td>
-                      <td className="py-1.5">{c.maxBurstInstances}</td>
-                      <td className="py-1.5 text-right">
+                      <td className="py-2 tabular-nums">{c.maxBurstInstances}</td>
+                      <td className="py-2 text-right tabular-nums">
                         {formatINR(c.reservedCompute)}
                       </td>
-                      <td className="py-1.5 text-right">
+                      <td className="py-2 text-right tabular-nums">
                         {formatINR(c.onDemandCompute)}
                       </td>
-                      <td className="py-1.5 text-right">{formatINR(c.total)}</td>
+                      <td className="py-2 text-right tabular-nums">
+                        {formatINR(c.total)}
+                      </td>
                     </tr>
                   );
                 })}
@@ -335,7 +354,7 @@ export default function CostCalculatorPage() {
             <h2 className="text-base font-semibold text-slate-900">
               36-Month Break-Even Analysis
             </h2>
-            <Badge variant="navy">Bonus</Badge>
+            <Badge variant="blue">Bonus</Badge>
           </div>
           <p className="mb-3 text-xs text-slate-600">
             {costs.breakEven.message}
@@ -360,8 +379,9 @@ export default function CostCalculatorPage() {
                   formatter={(v) => formatINR(v)}
                   labelFormatter={(m) => `Month ${m}`}
                   contentStyle={{
-                    borderRadius: "8px",
+                    borderRadius: "10px",
                     border: "1px solid #e2e8f0",
+                    boxShadow: "0 4px 12px rgba(15,23,42,0.08)",
                     fontSize: "12px",
                   }}
                 />
@@ -370,7 +390,7 @@ export default function CostCalculatorPage() {
                   type="monotone"
                   dataKey="onPremise"
                   name="On-Premise"
-                  stroke="#dc2626"
+                  stroke="#e11d48"
                   strokeWidth={2}
                   dot={false}
                 />
@@ -378,7 +398,7 @@ export default function CostCalculatorPage() {
                   type="monotone"
                   dataKey="bestCloud"
                   name={costs.breakEven.comparedAgainst}
-                  stroke="#16a34a"
+                  stroke="#10b981"
                   strokeWidth={2}
                   dot={false}
                 />
@@ -386,7 +406,7 @@ export default function CostCalculatorPage() {
                   type="monotone"
                   dataKey="onDemandIaas"
                   name="On-Demand IaaS"
-                  stroke="#1e3a8a"
+                  stroke="#2563EB"
                   strokeWidth={1.5}
                   strokeDasharray="4 4"
                   dot={false}

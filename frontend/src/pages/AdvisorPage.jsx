@@ -6,17 +6,17 @@ import { Badge, Card, PageHeader } from "../components/common/UI";
 
 function RecommendationCard({ title, data }) {
   return (
-    <Card className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+    <Card interactive className="flex flex-col gap-4">
+      <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
             {title}
           </p>
           <div className="mt-1 flex items-center gap-2.5">
-            <span className="text-2xl font-semibold text-navy-700">
+            <span className="text-2xl font-semibold text-[#2563EB]">
               {data.recommended}
             </span>
-            <Badge variant="navy">Rule {data.ruleId}</Badge>
+            <Badge variant="blue">Rule {data.ruleId}</Badge>
           </div>
         </div>
         <Badge variant="slate">Alt: {data.alternative}</Badge>
@@ -24,22 +24,22 @@ function RecommendationCard({ title, data }) {
 
       <div>
         <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-600">
-          <Info className="h-3.5 w-3.5 text-navy-700" />
+          <Info className="h-3.5 w-3.5 text-[#2563EB]" />
           Why this was recommended
         </h3>
-        <ul className="mt-2 space-y-1.5 text-sm text-slate-700">
+        <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700">
           {data.reasons.map((reason, idx) => (
             <li key={idx} className="flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
               <span>{reason}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-md border border-savings-100 bg-savings-50/50 p-3">
-          <h4 className="flex items-center gap-1.5 text-xs font-semibold text-savings-700">
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3.5">
+          <h4 className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
             <CheckCircle2 className="h-3.5 w-3.5" />
             Advantages
           </h4>
@@ -50,7 +50,7 @@ function RecommendationCard({ title, data }) {
           </ul>
         </div>
 
-        <div className="rounded-md border border-amber-200 bg-amber-50/50 p-3">
+        <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 p-3.5">
           <h4 className="flex items-center gap-1.5 text-xs font-semibold text-amber-800">
             <AlertCircle className="h-3.5 w-3.5" />
             Limitations
@@ -63,7 +63,7 @@ function RecommendationCard({ title, data }) {
         </div>
       </div>
 
-      <div className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+      <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5 text-xs text-slate-600">
         <span className="font-semibold text-slate-800">
           Alternative ({data.alternative}):
         </span>{" "}
@@ -77,14 +77,14 @@ export default function AdvisorPage() {
   const { estimate } = useCloudWise();
 
   return (
-    <div className="space-y-6">
+    <div className="animate-fade-in space-y-6">
       <PageHeader
         title="Cloud Service Advisor"
         description="Transparent rule-based recommendation for Service Model (IaaS / PaaS / SaaS) and Deployment Model (Public / Private / Hybrid / Community)."
         actions={
           <Link
             to="/how-we-decide"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-navy-700 hover:underline"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#2563EB] shadow-sm transition-colors hover:bg-blue-50"
           >
             <ShieldCheck className="h-4 w-4" />
             View all decision rules
