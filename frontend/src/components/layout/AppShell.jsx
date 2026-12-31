@@ -194,14 +194,14 @@ export default function AppShell({ children }) {
 
         <div className="flex items-center gap-2.5 px-1">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-semibold text-[#2563EB]">
-            PK
+            HR
           </div>
           <div className="min-w-0">
             <div className="truncate text-xs font-semibold text-slate-800">
-              Pushpendra Verma
+              Himani Rishi
             </div>
             <div className="truncate font-mono text-[10px] text-slate-500">
-              {health?.roll_no || "2500320100881"}
+              {health?.roll_no || "2500320100561"}
             </div>
           </div>
         </div>
